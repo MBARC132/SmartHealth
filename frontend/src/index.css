@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 196 100% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --primary: 196 88% 43%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 192 46% 94%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 200 33% 95%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 154 64% 95%;
+    --accent-foreground: 160 84% 20%;
+    --border: 200 22% 88%;
+    --input: 200 22% 88%;
+    --ring: 196 88% 43%;
+  }
+
+  .dark {
+    --background: 215 48% 9%;
+    --foreground: 210 40% 98%;
+    --card: 215 37% 13%;
+    --card-foreground: 210 40% 98%;
+    --primary: 191 91% 46%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 215 28% 18%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 215 28% 18%;
+    --muted-foreground: 215 20% 70%;
+    --accent: 160 84% 12%;
+    --accent-foreground: 153 60% 88%;
+    --border: 216 24% 22%;
+    --input: 216 24% 22%;
+    --ring: 191 91% 46%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply min-h-screen bg-background font-sans text-foreground antialiased;
+    margin: 0;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}

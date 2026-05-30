@@ -1,0 +1,19 @@
+{
+  "features": [
+    "ph",
+    "turbidity",
+    "tds",
+    "temperature",
+    "dissolved_oxygen",
+    "bod",
+    "cod",
+    "nitrate",
+    "phosphate",
+    "conductivity",
+    "fecal_coliform"
+  ],
+  "random_forest_model": "random_forest_model.pkl",
+  "xgboost_model": "xgboost_model.pkl",
+  "lstm_model": null,
+  "note": "LSTM artifact is optional and not generated in this demo script."
+}
