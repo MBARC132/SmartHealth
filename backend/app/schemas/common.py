@@ -6,7 +6,6 @@ from app.models.entities import AlertLevel, RiskLevel, UserRole
 
 
 class VillageBase(BaseModel):
-    id: int
     name: str
     district: str
     state: str
@@ -17,6 +16,34 @@ class VillageBase(BaseModel):
     connectivity_status: str
 
     model_config = {"from_attributes": True}
+
+
+class VillageResponse(VillageBase):
+    id: int
+
+    model_config = {"from_attributes": True}
+
+
+class VillageCreate(BaseModel):
+    name: str
+    district: str
+    state: str
+    population: int
+    latitude: float
+    longitude: float
+    water_source: str
+    connectivity_status: str
+
+
+class VillageUpdate(BaseModel):
+    name: str
+    district: str
+    state: str
+    population: int
+    latitude: float
+    longitude: float
+    water_source: str
+    connectivity_status: str
 
 
 class AlertResponse(BaseModel):

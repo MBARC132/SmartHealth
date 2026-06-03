@@ -5,6 +5,7 @@ import type {
   DashboardSummary,
   PredictionEnvelope,
   Village,
+  VillagePayload,
 } from '../types'
 
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8010/api'
@@ -24,6 +25,10 @@ async function request<T>(path: string, init: RequestInit = {}, token?: string):
     throw new Error(error || 'Request failed')
   }
 
+  if (response.status === 204) {
+    return undefined as T
+  }
+
   return response.json() as Promise<T>
 }
 
@@ -35,6 +40,12 @@ export const api = {
   dashboard: (token: string) => request<DashboardSummary>('/dashboard-summary', {}, token),
   alerts: (token: string) => request<AlertItem[]>('/alerts', {}, token),
   villages: (token: string) => request<Village[]>('/villages', {}, token),
+  createVillage: (token: string, body: VillagePayload) =>
+    request<Village>('/villages', { method: 'POST', body: JSON.stringify(body) }, token),
+  updateVillage: (token: string, villageId: number, body: VillagePayload) =>
+    request<Village>(`/villages/${villageId}`, { method: 'PUT', body: JSON.stringify(body) }, token),
+  deleteVillage: (token: string, villageId: number) =>
+    request<void>(`/villages/${villageId}`, { method: 'DELETE' }, token),
   analytics: (token: string) => request<AnalyticsResponse>('/analytics', {}, token),
   predict: (token: string, body: Record<string, unknown>) =>
     request<PredictionEnvelope>('/predict', { method: 'POST', body: JSON.stringify(body) }, token),

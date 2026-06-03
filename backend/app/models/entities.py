@@ -56,11 +56,19 @@ class Village(Base):
     connectivity_status: Mapped[str] = mapped_column(String(50), default="Intermittent")
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
 
-    sensor_readings: Mapped[list[SensorReading]] = relationship(back_populates="village")
-    syndromic_reports: Mapped[list[SyndromicReport]] = relationship(back_populates="village")
-    alerts: Mapped[list[Alert]] = relationship(back_populates="village")
-    predictions: Mapped[list[Prediction]] = relationship(back_populates="village")
-    outbreak_logs: Mapped[list[OutbreakLog]] = relationship(back_populates="village")
+    sensor_readings: Mapped[list[SensorReading]] = relationship(
+        back_populates="village", cascade="all, delete-orphan"
+    )
+    syndromic_reports: Mapped[list[SyndromicReport]] = relationship(
+        back_populates="village", cascade="all, delete-orphan"
+    )
+    alerts: Mapped[list[Alert]] = relationship(back_populates="village", cascade="all, delete-orphan")
+    predictions: Mapped[list[Prediction]] = relationship(
+        back_populates="village", cascade="all, delete-orphan"
+    )
+    outbreak_logs: Mapped[list[OutbreakLog]] = relationship(
+        back_populates="village", cascade="all, delete-orphan"
+    )
 
 
 class SensorReading(Base):

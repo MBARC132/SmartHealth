@@ -29,6 +29,17 @@ export interface Village {
   connectivity_status: string
 }
 
+export interface VillagePayload {
+  name: string
+  district: string
+  state: string
+  population: number
+  latitude: number
+  longitude: number
+  water_source: string
+  connectivity_status: string
+}
+
 export interface AlertItem {
   id: number
   village_id: number
